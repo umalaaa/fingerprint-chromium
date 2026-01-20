@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fingerprint Chromium - Configuration Generator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3b82f6',
+                        secondary: '#1d4ed8',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+
+    <!-- Navbar -->
+    <nav class="bg-white shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <span class="text-xl font-bold text-gray-900"><i class="fas fa-fingerprint text-primary mr-2"></i>Fingerprint Chromium</span>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="https://github.com/adryfish/fingerprint-chromium" class="text-gray-600 hover:text-gray-900"><i class="fab fa-github fa-lg"></i></a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <div class="bg-white border-b border-gray-200">
+        <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-4xl font-extrabold text-gray-900 sm:text-5xl sm:tracking-tight lg:text-6xl">
+                Fingerprint Chromium
+            </h1>
+            <p class="mt-4 max-w-2xl mx-auto text-xl text-gray-500">
+                A fingerprint browser based on Ungoogled Chromium. Customize your digital fingerprint for automation and privacy.
+            </p>
+        </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto py-10 px-4 sm:px-6 lg:px-8">
+
+        <!-- Command Generator -->
+        <div class="bg-white shadow overflow-hidden sm:rounded-lg mb-10">
+            <div class="px-4 py-5 border-b border-gray-200 sm:px-6">
+                <h3 class="text-lg leading-6 font-medium text-gray-900">
+                    Configuration Generator
+                </h3>
+                <p class="mt-1 max-w-2xl text-sm text-gray-500">
+                    Generate the CLI command to launch the browser with specific fingerprint settings.
+                </p>
+            </div>
+            <div class="px-4 py-5 sm:p-6 space-y-6">
+
+                <div class="grid grid-cols-1 gap-y-6 gap-x-4 sm:grid-cols-6">
+                    <!-- Fingerprint Seed -->
+                    <div class="sm:col-span-3">
+                        <label for="fingerprint" class="block text-sm font-medium text-gray-700">Fingerprint Seed (--fingerprint)</label>
+                        <div class="mt-1 flex rounded-md shadow-sm">
+                            <input type="number" name="fingerprint" id="fingerprint" class="focus:ring-primary focus:border-primary flex-1 block w-full min-w-0 rounded-md sm:text-sm border-gray-300 p-2 border" placeholder="e.g. 1000">
+                            <button type="button" onclick="randomSeed()" class="ml-3 inline-flex items-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary">
+                                Random
+                            </button>
+                        </div>
+                        <p class="mt-1 text-xs text-gray-500">32-bit integer used to generate deterministic fingerprints.</p>
+                    </div>
+
+                    <!-- Platform -->
+                    <div class="sm:col-span-3">
+                        <label for="platform" class="block text-sm font-medium text-gray-700">Platform (--fingerprint-platform)</label>
+                        <select id="platform" name="platform" class="mt-1 block w-full py-2 px-3 border border-gray-300 bg-white rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary sm:text-sm">
+                            <option value="">Default (Current OS)</option>
+                            <option value="windows">Windows</option>
+                            <option value="linux">Linux</option>
+                            <option value="macos">MacOS</option>
+                        </select>
+                    </div>
+
+                    <!-- Platform Version -->
+                    <div class="sm:col-span-3">
+                        <label for="platform_version" class="block text-sm font-medium text-gray-700">Platform Version (--fingerprint-platform-version)</label>
+                        <input type="text" name="platform_version" id="platform_version" class="mt-1 focus:ring-primary focus:border-primary block w-full shadow-sm sm:text-sm border-gray-300 rounded-md p-2 border" placeholder="e.g. 10.0.0">
+                    </div>
+
+                    <!-- Browser Brand -->
+                    <div class="sm:col-span-3">
+                        <label for="brand" class="block text-sm font-medium text-gray-700">Browser Brand (--fingerprint-brand)</label>
+                        <select id="brand" name="brand" class="mt-1 block w-full py-2 px-3 border border-gray-300 bg-white rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary sm:text-sm">
+                            <option value="">Default (Chromium)</option>
+                            <option value="Chrome">Chrome</option>
+                            <option value="Edge">Edge</option>
+                            <option value="Opera">Opera</option>
+                            <option value="Vivaldi">Vivaldi</option>
+                        </select>
+                    </div>
+
+                    <!-- Brand Version -->
+                    <div class="sm:col-span-3">
+                        <label for="brand_version" class="block text-sm font-medium text-gray-700">Brand Version (--fingerprint-brand-version)</label>
+                        <input type="text" name="brand_version" id="brand_version" class="mt-1 focus:ring-primary focus:border-primary block w-full shadow-sm sm:text-sm border-gray-300 rounded-md p-2 border" placeholder="e.g. 120.0.0.0">
+                    </div>
+
+                     <!-- Hardware Concurrency -->
+                     <div class="sm:col-span-3">
+                        <label for="hw_concurrency" class="block text-sm font-medium text-gray-700">CPU Cores (--fingerprint-hardware-concurrency)</label>
+                        <input type="number" name="hw_concurrency" id="hw_concurrency" class="mt-1 focus:ring-primary focus:border-primary block w-full shadow-sm sm:text-sm border-gray-300 rounded-md p-2 border" placeholder="e.g. 8">
+                    </div>
+
+                    <!-- Proxy -->
+                    <div class="sm:col-span-3">
+                        <label for="proxy" class="block text-sm font-medium text-gray-700">Proxy Server (--proxy-server)</label>
+                        <input type="text" name="proxy" id="proxy" class="mt-1 focus:ring-primary focus:border-primary block w-full shadow-sm sm:text-sm border-gray-300 rounded-md p-2 border" placeholder="http://user:pass@host:port">
+                    </div>
+
+                    <!-- Timezone -->
+                    <div class="sm:col-span-3">
+                        <label for="timezone" class="block text-sm font-medium text-gray-700">Timezone (--timezone)</label>
+                        <input type="text" name="timezone" id="timezone" class="mt-1 focus:ring-primary focus:border-primary block w-full shadow-sm sm:text-sm border-gray-300 rounded-md p-2 border" placeholder="e.g. America/Los_Angeles">
+                    </div>
+
+                    <!-- Language -->
+                    <div class="sm:col-span-3">
+                        <label for="lang" class="block text-sm font-medium text-gray-700">Language (--lang)</label>
+                        <input type="text" name="lang" id="lang" class="mt-1 focus:ring-primary focus:border-primary block w-full shadow-sm sm:text-sm border-gray-300 rounded-md p-2 border" placeholder="e.g. en-US">
+                    </div>
+
+                    <!-- Accept Language -->
+                    <div class="sm:col-span-3">
+                        <label for="accept_lang" class="block text-sm font-medium text-gray-700">Accept Languages (--accept-lang)</label>
+                        <input type="text" name="accept_lang" id="accept_lang" class="mt-1 focus:ring-primary focus:border-primary block w-full shadow-sm sm:text-sm border-gray-300 rounded-md p-2 border" placeholder="e.g. en-US,en">
+                    </div>
+
+                    <!-- User Data Dir -->
+                    <div class="sm:col-span-6">
+                        <label for="user_data_dir" class="block text-sm font-medium text-gray-700">User Data Directory (--user-data-dir)</label>
+                        <input type="text" name="user_data_dir" id="user_data_dir" class="mt-1 focus:ring-primary focus:border-primary block w-full shadow-sm sm:text-sm border-gray-300 rounded-md p-2 border" placeholder="/tmp/chromium/profile1">
+                        <p class="mt-1 text-xs text-gray-500">Specifying a unique directory per profile is recommended.</p>
+                    </div>
+
+                    <!-- Flags -->
+                    <div class="sm:col-span-6">
+                        <fieldset>
+                            <legend class="text-base font-medium text-gray-900">Additional Flags</legend>
+                            <div class="mt-4 space-y-4">
+                                <div class="flex items-start">
+                                    <div class="flex items-center h-5">
+                                        <input id="disable_udp" name="disable_udp" type="checkbox" class="focus:ring-primary h-4 w-4 text-primary border-gray-300 rounded">
+                                    </div>
+                                    <div class="ml-3 text-sm">
+                                        <label for="disable_udp" class="font-medium text-gray-700">Disable Non-Proxied UDP (--disable-non-proxied-udp)</label>
+                                        <p class="text-gray-500">Recommended for privacy to prevent IP leaks via WebRTC.</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <div class="flex items-center h-5">
+                                        <input id="disable_gpu" name="disable_gpu" type="checkbox" class="focus:ring-primary h-4 w-4 text-primary border-gray-300 rounded">
+                                    </div>
+                                    <div class="ml-3 text-sm">
+                                        <label for="disable_gpu" class="font-medium text-gray-700">Disable GPU Fingerprint (--disable-gpu-fingerprint)</label>
+                                        <p class="text-gray-500">Use this if GPU fingerprint causes issues (Chrome 142+).</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+
+                    <!-- GPU Customization (Advanced) -->
+                    <div class="sm:col-span-6 border-t border-gray-200 pt-4 mt-4">
+                         <h4 class="text-md font-medium text-gray-900 mb-4">Advanced GPU Customization (Chrome 139+)</h4>
+                         <div class="grid grid-cols-1 gap-y-6 gap-x-4 sm:grid-cols-6">
+                            <div class="sm:col-span-3">
+                                <label for="gpu_vendor" class="block text-sm font-medium text-gray-700">GPU Vendor (--fingerprint-gpu-vendor)</label>
+                                <input type="text" name="gpu_vendor" id="gpu_vendor" class="mt-1 focus:ring-primary focus:border-primary block w-full shadow-sm sm:text-sm border-gray-300 rounded-md p-2 border" placeholder="e.g. NVIDIA Corporation">
+                            </div>
+                            <div class="sm:col-span-3">
+                                <label for="gpu_renderer" class="block text-sm font-medium text-gray-700">GPU Renderer (--fingerprint-gpu-renderer)</label>
+                                <input type="text" name="gpu_renderer" id="gpu_renderer" class="mt-1 focus:ring-primary focus:border-primary block w-full shadow-sm sm:text-sm border-gray-300 rounded-md p-2 border" placeholder="e.g. NVIDIA GeForce GTX 1060">
+                            </div>
+                         </div>
+                    </div>
+                </div>
+
+                <div class="mt-8">
+                    <label for="generated_command" class="block text-sm font-medium text-gray-700">Generated Command</label>
+                    <div class="mt-1 relative rounded-md shadow-sm">
+                        <textarea id="generated_command" rows="4" class="focus:ring-primary focus:border-primary block w-full sm:text-sm border-gray-300 rounded-md p-3 font-mono bg-gray-50" readonly></textarea>
+                        <div class="absolute top-2 right-2">
+                            <button type="button" onclick="copyCommand()" class="inline-flex items-center px-3 py-1.5 border border-transparent text-xs font-medium rounded-md shadow-sm text-white bg-primary hover:bg-secondary focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary">
+                                <i class="fas fa-copy mr-1"></i> Copy
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Downloads Section -->
+        <div class="bg-white shadow overflow-hidden sm:rounded-lg">
+            <div class="px-4 py-5 border-b border-gray-200 sm:px-6">
+                <h3 class="text-lg leading-6 font-medium text-gray-900">
+                    Latest Releases
+                </h3>
+            </div>
+            <div class="px-4 py-5 sm:p-6">
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Version</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Windows</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Linux</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">MacOS</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200">
+                            <!-- Chrome 142 -->
+                            <tr>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Chrome 142</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-blue-600">
+                                    <a href="https://github.com/adryfish/fingerprint-chromium/releases/download/142.0.7444.175/ungoogled-chromium_142.0.7444.175-1.1_installer_x64.exe" class="hover:underline">Installer</a><br>
+                                    <a href="https://github.com/adryfish/fingerprint-chromium/releases/download/142.0.7444.175/ungoogled-chromium_142.0.7444.175-1.1_windows_x64.zip" class="hover:underline">ZIP</a>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-blue-600">
+                                    <a href="https://github.com/adryfish/fingerprint-chromium/releases/download/142.0.7444.175/ungoogled-chromium-142.0.7444.175-1-x86_64.AppImage" class="hover:underline">AppImage</a><br>
+                                    <a href="https://github.com/adryfish/fingerprint-chromium/releases/download/142.0.7444.175/ungoogled-chromium-142.0.7444.175-1-x86_64_linux.tar.xz" class="hover:underline">TAR.XZ</a>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-blue-600">
+                                    <a href="https://github.com/adryfish/fingerprint-chromium/releases/download/142.0.7444.175/ungoogled-chromium_142.0.7444.175-1.1_macos.dmg" class="hover:underline">DMG</a>
+                                </td>
+                            </tr>
+                            <!-- Chrome 139 -->
+                            <tr>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Chrome 139</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-blue-600">
+                                    <a href="https://github.com/adryfish/fingerprint-chromium/releases/download/139.0.7258.154/ungoogled-chromium_139.0.7258.154-1.1_installer_x64.exe" class="hover:underline">Installer</a><br>
+                                    <a href="https://github.com/adryfish/fingerprint-chromium/releases/download/139.0.7258.154/ungoogled-chromium_139.0.7258.154-1.1_windows_x64.zip" class="hover:underline">ZIP</a>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-blue-600">
+                                    <a href="https://github.com/adryfish/fingerprint-chromium/releases/download/139.0.7258.154/ungoogled-chromium-139.0.7258.154-1-x86_64.AppImage" class="hover:underline">AppImage</a><br>
+                                    <a href="https://github.com/adryfish/fingerprint-chromium/releases/download/139.0.7258.154/ungoogled-chromium-139.0.7258.154-1-x86_64_linux.tar.xz" class="hover:underline">TAR.XZ</a>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-blue-600">
+                                    <a href="https://github.com/adryfish/fingerprint-chromium/releases/download/139.0.7258.154/ungoogled-chromium_139.0.7258.154-1.1_macos.dmg" class="hover:underline">DMG</a>
+                                </td>
+                            </tr>
+                            <!-- More versions can be added here, I'll stick to latest 2 for brevity but could add all -->
+                        </tbody>
+                    </table>
+                    <div class="mt-4 text-center">
+                        <a href="https://github.com/adryfish/fingerprint-chromium/releases" class="text-primary hover:text-secondary font-medium">View all releases on GitHub &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-200 mt-12">
+        <div class="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
+            <p class="text-center text-gray-500 text-sm">
+                &copy; 2024 Fingerprint Chromium. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        function updateCommand() {
+            const fingerprint = document.getElementById('fingerprint').value;
+            const platform = document.getElementById('platform').value;
+            const platformVersion = document.getElementById('platform_version').value;
+            const brand = document.getElementById('brand').value;
+            const brandVersion = document.getElementById('brand_version').value;
+            const hwConcurrency = document.getElementById('hw_concurrency').value;
+            const proxy = document.getElementById('proxy').value;
+            const timezone = document.getElementById('timezone').value;
+            const lang = document.getElementById('lang').value;
+            const acceptLang = document.getElementById('accept_lang').value;
+            const userDataDir = document.getElementById('user_data_dir').value;
+            const disableUdp = document.getElementById('disable_udp').checked;
+            const disableGpu = document.getElementById('disable_gpu').checked;
+            const gpuVendor = document.getElementById('gpu_vendor').value;
+            const gpuRenderer = document.getElementById('gpu_renderer').value;
+
+            // Determine binary name based on platform (rough guess, user might need to adjust)
+            let binary = './chrome';
+            if (platform === 'windows' || navigator.platform.indexOf('Win') > -1) binary = 'chrome.exe';
+            if (platform === 'macos' || navigator.platform.indexOf('Mac') > -1) binary = '/Applications/Chromium.app/Contents/MacOS/Chromium';
+
+            let cmd = [binary];
+
+            if (fingerprint) cmd.push(`--fingerprint=${fingerprint}`);
+            if (platform) cmd.push(`--fingerprint-platform=${platform}`);
+            if (platformVersion) cmd.push(`--fingerprint-platform-version="${platformVersion}"`);
+            if (brand) cmd.push(`--fingerprint-brand="${brand}"`);
+            if (brandVersion) cmd.push(`--fingerprint-brand-version="${brandVersion}"`);
+            if (hwConcurrency) cmd.push(`--fingerprint-hardware-concurrency=${hwConcurrency}`);
+            if (proxy) cmd.push(`--proxy-server="${proxy}"`);
+            if (timezone) cmd.push(`--timezone="${timezone}"`);
+            if (lang) cmd.push(`--lang="${lang}"`);
+            if (acceptLang) cmd.push(`--accept-lang="${acceptLang}"`);
+            if (userDataDir) cmd.push(`--user-data-dir="${userDataDir}"`);
+            if (disableUdp) cmd.push('--disable-non-proxied-udp');
+            if (disableGpu) cmd.push('--disable-gpu-fingerprint');
+            if (gpuVendor) cmd.push(`--fingerprint-gpu-vendor="${gpuVendor}"`);
+            if (gpuRenderer) cmd.push(`--fingerprint-gpu-renderer="${gpuRenderer}"`);
+
+            // No-sandbox is often needed in some envs but let's stick to safe defaults
+            // cmd.push('--no-sandbox');
+
+            document.getElementById('generated_command').value = cmd.join(' ');
+        }
+
+        function randomSeed() {
+            const seed = Math.floor(Math.random() * 1000000) + 1;
+            document.getElementById('fingerprint').value = seed;
+            updateCommand();
+        }
+
+        function copyCommand() {
+            const copyText = document.getElementById("generated_command");
+            copyText.select();
+            copyText.setSelectionRange(0, 99999);
+            navigator.clipboard.writeText(copyText.value).then(() => {
+                const btn = document.querySelector('button[onclick="copyCommand()"]');
+                const originalText = btn.innerHTML;
+                btn.innerHTML = '<i class="fas fa-check mr-1"></i> Copied!';
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                }, 2000);
+            });
+        }
+
+        // Add event listeners
+        const inputs = document.querySelectorAll('input, select');
+        inputs.forEach(input => {
+            input.addEventListener('input', updateCommand);
+            input.addEventListener('change', updateCommand);
+        });
+
+        // Initialize
+        updateCommand();
+    </script>
+</body>
+</html>
